@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor de Moedas</title>
+  <meta name="description" content="Conversor de moedas com cotações do Banco Central Europeu via Frankfurter.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Conversor de moedas</h1>
+    <p class="subtitle">Cotações do Banco Central Europeu</p>
+
+    <form id="form" novalidate>
+      <label class="field">
+        <span>Valor</span>
+        <input id="amount" type="text" inputmode="decimal" value="1" autocomplete="off" aria-describedby="amount-error">
+      </label>
+      <p id="amount-error" class="field-error" role="alert" hidden></p>
+
+      <div class="pair">
+        <label class="field">
+          <span>De</span>
+          <select id="from"></select>
+        </label>
+        <button id="swap" type="button" class="swap" aria-label="Inverter moedas" title="Inverter moedas">⇄</button>
+        <label class="field">
+          <span>Para</span>
+          <select id="to"></select>
+        </label>
+      </div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" aria-busy="false">
+      <!-- preenchido pelo app.js conforme o estado: loading | success | stale | error -->
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
