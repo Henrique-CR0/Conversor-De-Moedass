@@ -2,6 +2,8 @@
 
 Um conversor de moedas que viaja no tempo. Em vez de só dizer quanto vale hoje, mostra **quanto o seu dinheiro valia em qualquer dia desde 2000**, compara com hoje e conta o que aconteceu com todas as outras moedas no meio do caminho.
 
+**Experimente online:** https://henrique-cr0.github.io/Conversor-De-Moedass/
+
 Os dados vêm da [Frankfurter](https://frankfurter.dev), que publica as cotações do Banco Central Europeu. Não precisa de chave de API.
 
 Feito em HTML, CSS e JavaScript puro (módulos ES), sem build e sem dependências.
