@@ -3,40 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conversor de Moedas</title>
-  <meta name="description" content="Conversor de moedas com cotações do Banco Central Europeu via Frankfurter.">
+  <title>Máquina do Tempo do Câmbio</title>
+  <meta name="description" content="Veja quanto valia o seu dinheiro em qualquer dia desde 2000. Cotações do Banco Central Europeu via Frankfurter.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Conversor de moedas</h1>
-    <p class="subtitle">Cotações do Banco Central Europeu</p>
+  <main class="app">
+    <header class="head">
+      <h1>Máquina do tempo do câmbio</h1>
+      <p class="subtitle">Arraste pelo gráfico e veja quanto valia o seu dinheiro em qualquer dia desde 2000.</p>
+    </header>
 
-    <form id="form" novalidate>
-      <label class="field">
+    <form id="form" class="controls" novalidate>
+      <label class="field amount">
         <span>Valor</span>
-        <input id="amount" type="text" inputmode="decimal" value="1" autocomplete="off" aria-describedby="amount-error">
+        <input id="amount" type="text" inputmode="decimal" value="100" autocomplete="off" aria-describedby="amount-error">
+      </label>
+      <label class="field">
+        <span>De</span>
+        <select id="from"></select>
+      </label>
+      <button id="swap" type="button" class="swap" aria-label="Inverter moedas" title="Inverter moedas">⇄</button>
+      <label class="field">
+        <span>Para</span>
+        <select id="to"></select>
+      </label>
+      <label class="field date">
+        <span>Data</span>
+        <input id="date" type="date">
       </label>
       <p id="amount-error" class="field-error" role="alert" hidden></p>
-
-      <div class="pair">
-        <label class="field">
-          <span>De</span>
-          <select id="from"></select>
-        </label>
-        <button id="swap" type="button" class="swap" aria-label="Inverter moedas" title="Inverter moedas">⇄</button>
-        <label class="field">
-          <span>Para</span>
-          <select id="to"></select>
-        </label>
-      </div>
     </form>
 
-    <section id="result" class="result" aria-live="polite" aria-busy="false">
-      <!-- preenchido pelo app.js conforme o estado: loading | success | stale | error -->
+    <section class="panel" aria-label="Histórico da cotação">
+      <div class="panel-top">
+        <h2 id="chart-title" class="panel-title">Cotação ao longo do tempo</h2>
+        <div id="ranges" class="ranges" role="group" aria-label="Período do gráfico"></div>
+      </div>
+      <div id="chart-state"></div>
+      <div id="chart" class="chart" hidden></div>
+      <p id="stale" class="notice warn" hidden></p>
+      <p id="date-note" class="notice info" role="status" hidden></p>
     </section>
+
+    <section id="insights" class="insights" aria-live="polite" hidden>
+      <div class="compare">
+        <article class="card then">
+          <p class="card-kicker">Naquele dia</p>
+          <p id="then-date" class="card-date"></p>
+          <p id="then-value" class="card-value"></p>
+          <p id="then-rate" class="card-meta"></p>
+        </article>
+        <article class="card now">
+          <p class="card-kicker">Hoje</p>
+          <p id="now-date" class="card-date"></p>
+          <p id="now-value" class="card-value"></p>
+          <p id="now-rate" class="card-meta"></p>
+        </article>
+      </div>
+      <p id="verdict" class="verdict"></p>
+
+      <h2 class="section-title">Pontos extremos do período no gráfico</h2>
+      <div id="stats" class="stats"></div>
+
+      <h2 class="section-title">Viajar para…</h2>
+      <div id="chips" class="chips"></div>
+
+      <div class="actions">
+        <button id="share" type="button" class="btn">Copiar link desta data</button>
+        <span id="share-msg" class="share-msg" role="status"></span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Cotações nominais do Banco Central Europeu, via <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>. Não corrigidas pela inflação. Apenas informativo, não é recomendação financeira.</p>
+    </footer>
   </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
