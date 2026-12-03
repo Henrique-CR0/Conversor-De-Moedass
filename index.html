@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Máquina do Tempo do Câmbio</title>
   <meta name="description" content="Veja quanto valia o seu dinheiro em qualquer dia desde 2000. Cotações do Banco Central Europeu via Frankfurter.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -38,7 +42,10 @@
     <section class="panel" aria-label="Histórico da cotação">
       <div class="panel-top">
         <h2 id="chart-title" class="panel-title">Cotação ao longo do tempo</h2>
-        <div id="ranges" class="ranges" role="group" aria-label="Período do gráfico"></div>
+        <div class="panel-tools">
+          <button id="play" type="button" class="play" hidden>▶ Reproduzir</button>
+          <div id="ranges" class="ranges" role="group" aria-label="Período do gráfico"></div>
+        </div>
       </div>
       <div id="chart-state"></div>
       <div id="chart" class="chart" hidden></div>
@@ -63,6 +70,13 @@
       </div>
       <p id="verdict" class="verdict"></p>
 
+      <h2 class="section-title">Curiosidades</h2>
+      <ul id="facts" class="facts"></ul>
+
+      <h2 id="score-title" class="section-title">Placar das moedas</h2>
+      <p id="score-sub" class="score-sub"></p>
+      <div id="scoreboard" class="scoreboard" aria-labelledby="score-title"></div>
+
       <h2 class="section-title">Pontos extremos do período no gráfico</h2>
       <div id="stats" class="stats"></div>
 
@@ -70,6 +84,7 @@
       <div id="chips" class="chips"></div>
 
       <div class="actions">
+        <button id="card" type="button" class="btn primary-outline">Gerar imagem para compartilhar</button>
         <button id="share" type="button" class="btn">Copiar link desta data</button>
         <span id="share-msg" class="share-msg" role="status"></span>
       </div>

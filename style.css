@@ -211,3 +211,71 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 
 .foot { margin-top: 32px; color: var(--muted); font-size: .8rem; }
 .foot a { color: var(--info); }
+
+/* ---------- Reproduzir ---------- */
+
+.panel-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.play {
+  padding: 6px 14px;
+  font: inherit; font-size: .85rem; font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.play:hover { background: var(--accent); color: #fff; }
+.play[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* ---------- Curiosidades ---------- */
+
+.facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.fact { padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; font-size: .95rem; }
+.jump { font: inherit; color: var(--info); text-underline-offset: 3px; }
+.jump:hover { color: var(--text); }
+
+/* ---------- Placar das moedas ---------- */
+
+.score-sub { margin: -4px 0 12px; color: var(--muted); font-size: .9rem; }
+.scoreboard { padding: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; transition: opacity .15s; }
+.scoreboard.is-loading { opacity: .55; }
+.score-skeleton { height: 360px; }
+.score-list { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 8px; }
+.score-list li { break-inside: avoid; }
+@media (max-width: 720px) { .score-list { columns: 1; } }
+
+.score-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 4.6rem;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit; font-size: .85rem; text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.score-row:hover { background: var(--card-2); border-color: var(--border); }
+.score-row.current { background: var(--accent-soft); border-color: var(--accent); }
+.score-label { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.score-name { color: var(--muted); font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Barra divergente: o centro é "sem variação"; ganhos à direita, perdas à esquerda. */
+.score-track { position: relative; height: 10px; background: var(--card-2); border-radius: 5px; }
+.score-track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: .6; }
+.score-bar { position: absolute; top: 0; bottom: 0; border-radius: 5px; }
+.score-bar.up { left: 50%; background: var(--ok); }
+.score-bar.down { right: 50%; background: var(--danger); }
+.score-pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-pct.up { color: var(--ok); }
+.score-pct.down { color: var(--danger); }
+.score-foot { margin: 6px 10px 4px; color: var(--muted); font-size: .8rem; }
+.scoreboard > .notice { margin: 8px; }
+
+.btn.primary-outline { color: var(--accent); border-color: var(--accent); }
+.btn.primary-outline:hover { background: var(--accent-soft); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.actions { flex-wrap: wrap; }

@@ -133,6 +133,24 @@ export async function getSeries(from, to) {
   }
 }
 
+/* ---------- Fotografia de todas as moedas num dia ---------- */
+
+const snapshots = new Map();
+
+/**
+ * Cotação de 1 unidade de `base` em todas as outras moedas, num dia (AAAA-MM-DD) ou "latest".
+ * Duas fotografias (um dia no passado e hoje) bastam para comparar todas as moedas.
+ */
+export async function getSnapshot(base, date) {
+  const key = `${base}|${date}`;
+  if (snapshots.has(key)) return snapshots.get(key);
+  const data = await fetchJson(`${API}/${date}?base=${base}`);
+  if (!data?.rates || typeof data.rates !== "object") throw new Error("Resposta inesperada da API");
+  const snap = { date: data.date, rates: data.rates };
+  snapshots.set(key, snap);
+  return snap;
+}
+
 /* ---------- Busca por data ---------- */
 
 /** Índice do último dia com cotação em ou antes de `date` (fins de semana e feriados caem no dia útil anterior). */
